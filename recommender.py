@@ -1,8 +1,8 @@
 """
-recommender.py  (Student 4: Rule-based recommendations)
+recommender.py  (Rezwan: Rule-based recommendations)
 
-PLACEHOLDER written by Student 2 so the full program can run while the
-modules are being joined together. Student 4 replaces the body of the two
+PLACEHOLDER written by Minhazul so the full program can run while the
+modules are being joined together. Rezwan replaces the body of the two
 functions below with the real recommendation rules.
 
 Please keep the function names, parameters and return types the same,
@@ -30,7 +30,7 @@ def recommend_for_order(order, category_summary):
 
     Return an empty list if no rule applies.
     """
-    return []  # Student 4: replace with the real rules
+    return []  # Rezwan: replace with the real rules
 
 
 def recommend_for_categories(category_summary):
@@ -38,4 +38,4 @@ def recommend_for_categories(category_summary):
     Return a list of recommendation strings for whole menu categories,
     using the dictionary from analytics.category_summary().
     """
-    return []  # Student 4: replace with the real rules
+    return []  # Rezwan: replace with the real rules

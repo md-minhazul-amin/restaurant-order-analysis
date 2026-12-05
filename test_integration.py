@@ -1,5 +1,5 @@
 """
-test_integration.py  (Student 2: Integration tests)
+test_integration.py  (Minhazul: Integration tests)
 
 Checks that the modules work together and give the expected results on
 orders.csv. Run with:  python test_integration.py   (or: pytest)
