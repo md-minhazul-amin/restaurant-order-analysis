@@ -1,5 +1,5 @@
 """
-models.py  (Student 2: Object-oriented design)
+models.py  (Minhazul: Object-oriented design)
 
 Defines the Order class. One Order object represents one order line from
 orders.csv: a single menu item and the quantity ordered of it.
@@ -92,7 +92,7 @@ class Order:
 
         q1 and q3 are the quartiles of quantity across the whole dataset,
         so main.py calculates them once and passes them in. The rule itself
-        is Student 3's classify_demand() function in analytics.py.
+        is Aslam's classify_demand() function in analytics.py.
         """
         self.demand_level = classify_demand(self.quantity, q1, q3)
         return self.demand_level
@@ -103,7 +103,7 @@ class Order:
         """
         Generate recommendations for this order.
 
-        The rules are Student 4's recommend_for_order() function in
+        The rules are Rezwan's recommend_for_order() function in
         recommender.py. classify() must be called first, because the
         rules use demand_level.
         """
