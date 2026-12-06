@@ -1,8 +1,8 @@
 """
-analytics.py  (Student 3: Descriptive analytics and classification)
+analytics.py  (Aslam: Descriptive analytics and classification)
 
-INTEGRATED VERSION (prepared by Student 2 for Student 3 to review).
-compute_stats() and classify_demand() are Student 3's original functions,
+INTEGRATED VERSION (prepared by Minhazul for Aslam to review).
+compute_stats() and classify_demand() are Aslam's original functions,
 unchanged. The grouping, category summary and quartile calculations that
 used to run inside main() are now separate functions that return their
 results, so main.py can call them. The numbers produced are the same.

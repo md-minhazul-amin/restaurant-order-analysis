@@ -22,12 +22,12 @@ python test_integration.py
 
 | File | Owner | Purpose |
 |---|---|---|
-| `data_loader.py` | Student 1 | Load `orders.csv`, validate rows, skip invalid ones |
-| `models.py` | Student 2 | `Order` class |
-| `main.py` | Student 2 | Pipeline, menu and output |
-| `analytics.py` | Student 3 | Descriptive statistics and demand classification |
-| `recommender.py` | Student 4 | Rule-based recommendations |
-| `test_integration.py` | Student 2 | Integration tests |
+| `data_loader.py` | Hernando | Load `orders.csv`, validate rows, skip invalid ones |
+| `models.py` | Minhazul | `Order` class |
+| `main.py` | Minhazul | Pipeline, menu and output |
+| `analytics.py` | Aslam | Descriptive statistics and demand classification |
+| `recommender.py` | Rezwan | Rule-based recommendations |
+| `test_integration.py` | Minhazul | Integration tests |
 
 ## Workflow
 

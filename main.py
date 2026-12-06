@@ -1,5 +1,5 @@
 """
-main.py  (Student 2: System integration)
+main.py  (Minhazul: System integration)
 
 Restaurant Order Analysis and Decision Support System.
 
@@ -13,6 +13,7 @@ Usage:
 """
 
 import sys
+import textwrap
 from pathlib import Path
 
 import analytics
@@ -109,8 +110,8 @@ def show_category_summary(results):
 
 def show_classification(orders, results):
     print_heading("4. DEMAND CLASSIFICATION")
-    print(f"Thresholds: Low Demand if quantity <= Q1 ({results['q1']}), "
-          f"High Demand if quantity >= Q3 ({results['q3']})\n")
+    print(f"Thresholds: Low Demand if quantity <= Q1 ({results['q1']})")
+    print(f"            High Demand if quantity >= Q3 ({results['q3']})\n")
     print(f"{'ID':>3}  {'Item':<20}{'Category':<10}{'Qty':>5}  {'Classification'}")
     print("-" * WIDTH)
     for order in sorted(orders, key=lambda o: int(o.order_id)):
@@ -123,16 +124,29 @@ def show_classification(orders, results):
 
 def show_recommendations(orders, results):
     print_heading("5. RECOMMENDATIONS")
-    found = False
-    for order in sorted(orders, key=lambda o: int(o.order_id)):
+    with_recs = [order for order in sorted(orders, key=lambda o: int(o.order_id))
+                 if order.recommendations]
+
+    print("Order recommendations:")
+    if not with_recs:
+        print("  None.")
+    for order in with_recs:
+        print(f"\n  {order.order_id:>2}. {order.item_name} "
+              f"({order.category}, {order.demand_level})")
         for text in order.recommendations:
-            print(f"- {order.item_name}: {text}")
-            found = True
+            print(textwrap.fill(text, width=WIDTH, initial_indent="      - ",
+                                subsequent_indent="        "))
+
+    print("\nCategory recommendations:")
+    if not results["category_recs"]:
+        print("  None.")
     for text in results["category_recs"]:
-        print(f"- {text}")
-        found = True
-    if not found:
-        print("No recommendations generated (recommendation rules not added yet).")
+        print(textwrap.fill(text, width=WIDTH, initial_indent="  - ",
+                            subsequent_indent="    "))
+
+    total = sum(len(order.recommendations) for order in orders)
+    print(f"\n{total} recommendations for {len(with_recs)} of {len(orders)} orders, "
+          f"plus {len(results['category_recs'])} for categories.")
 
 
 def show_full_report(orders, categories, skipped, results):
