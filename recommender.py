@@ -1,20 +1,12 @@
 """
 recommender.py  (Rezwan: Rule-based recommendations)
 
-PLACEHOLDER written by Minhazul so the full program can run while the
-modules are being joined together. Rezwan replaces the body of the two
-functions below with the real recommendation rules.
+Rule-based recommendation engine for the Restaurant Order Analysis and
+Decision Support System. recommend_for_order() checks one classified order
+and recommend_for_categories() checks the category summary. Both return a
+list of recommendation strings.
 
-Please keep the function names, parameters and return types the same,
-because models.py and main.py call them. This file must not import
-models.py (models.py imports this file).
-"""
-
-
-"""
-recommender.py
-Rule-based recommendation engine for the Restaurant
-Order Analysis and Decision Support System.
+This file must not import models.py (models.py imports this file).
 """
 
 
@@ -44,14 +36,14 @@ def recommend_for_order(order, category_summary):
     if order.is_slow_to_prepare():
         recommendations.append(
             "Review kitchen preparation procedures because "
-            "preparation time exceeds 15 minutes."
+            f"preparation time exceeds {order.SLOW_PREP_MIN} minutes."
         )
 
     # Rule 4: Low customer rating
     if order.is_low_rated():
         recommendations.append(
             "Review food quality and customer feedback because "
-            "the customer rating is 3 stars or below."
+            f"the customer rating is {order.LOW_RATING} stars or below."
         )
 
     return recommendations
@@ -76,7 +68,7 @@ def recommend_for_categories(category_summary):
     recommendations.append(
         f"{highest_revenue}: Prioritise ingredient availability "
         f"because this category generates the highest revenue "
-        f"of ${revenue:.2f}."
+        f"of ${revenue:,.2f}."
     )
 
     # Identify the category with the lowest average rating
@@ -109,4 +101,3 @@ def recommend_for_categories(category_summary):
     )
 
     return recommendations
-

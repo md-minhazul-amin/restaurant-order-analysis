@@ -2,7 +2,8 @@
 test_integration.py  (Minhazul: Integration tests)
 
 Checks that the modules work together and give the expected results on
-orders.csv. Run with:  python test_integration.py   (or: pytest)
+orders.csv, including the recommendation rules.
+Run with:  python test_integration.py   (or: pytest)
 """
 
 import analytics
@@ -53,9 +54,36 @@ def test_category_summary():
     assert summary["Drinks"]["avg_quantity"] == 21.67
 
 
+def test_recommendations():
+    orders, _, _ = load()
+    results = run_analysis(orders)
+    by_name = {order.item_name: order for order in orders}
+
+    # Low demand and slow to prepare: discount rule and kitchen rule
+    risotto = by_name["Mushroom Risotto"].recommendations
+    assert len(risotto) == 2
+    assert "discounts" in risotto[0] and "preparation" in risotto[1]
+
+    # Medium demand, 14-minute prep, 4 stars: no rule applies
+    assert by_name["Beef Burger"].recommendations == []
+
+    # Boundary: exactly 15 minutes is not slow
+    order = Order.from_dict({
+        "order_id": "98", "item_name": "Boundary Dish", "category": "Mains",
+        "quantity": 8, "unit_price": 15.0, "prep_time_min": 15, "rating": 4,
+    })
+    order.classify(results["q1"], results["q3"])
+    assert order.recommend(results["summary"]) == []
+
+    assert sum(len(order.recommendations) for order in orders) == 18
+    assert len(results["category_recs"]) == 3
+    assert results["category_recs"][0].startswith("Mains")
+
+
 if __name__ == "__main__":
     tests = [test_loader_and_objects, test_order_methods,
-             test_thresholds_and_classes, test_category_summary]
+             test_thresholds_and_classes, test_category_summary,
+             test_recommendations]
     for test in tests:
         test()
         print(f"PASS  {test.__name__}")
